@@ -16,7 +16,7 @@
     <modules>
 
         <module>raven-logger-core</module>
-<!--        <module>raven-logger-test</module>-->
+        <module>raven-logger-test</module>
 
     </modules>
 
@@ -27,7 +27,7 @@
         <opentracing-api.version>0.33.0</opentracing-api.version>
         <skywalking.version>8.7.0</skywalking.version>
 
-        <logback.version>1.5.32</logback.version>
+        <logback.version>1.6.6</logback.version>
         <logstash-logback-encoder.version>9.0</logstash-logback-encoder.version>
 
     </properties>
