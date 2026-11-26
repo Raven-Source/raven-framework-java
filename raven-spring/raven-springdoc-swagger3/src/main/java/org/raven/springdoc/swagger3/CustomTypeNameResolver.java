@@ -1,9 +1,9 @@
 package org.raven.springdoc.swagger3;
 
-import com.fasterxml.jackson.databind.JavaType;
 import io.swagger.v3.core.jackson.TypeNameResolver;
 import io.swagger.v3.core.util.PrimitiveType;
 import org.apache.commons.lang3.text.WordUtils;
+import tools.jackson.databind.JavaType;
 
 import java.util.Set;
 

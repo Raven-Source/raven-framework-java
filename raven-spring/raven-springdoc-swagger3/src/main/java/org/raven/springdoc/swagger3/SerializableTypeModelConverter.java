@@ -1,6 +1,5 @@
 package org.raven.springdoc.swagger3;
 
-import com.fasterxml.jackson.databind.JavaType;
 import io.swagger.v3.core.converter.AnnotatedType;
 import io.swagger.v3.core.converter.ModelConverter;
 import io.swagger.v3.core.converter.ModelConverterContext;
@@ -12,6 +11,7 @@ import org.raven.commons.data.Describable;
 import org.raven.commons.data.SerializableType;
 import org.raven.commons.data.SerializableTypeUtils;
 import org.raven.commons.util.StringUtils;
+import tools.jackson.databind.JavaType;
 
 import java.util.ArrayList;
 import java.util.Iterator;

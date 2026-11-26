@@ -17,7 +17,7 @@ public final class IOUtils {
     public static String readStreamAsString(InputStream in, String charset) throws IOException {
 
         if (in == null) {
-            return "";
+            return StringUtils.EMPTY;
         }
 
         Reader reader = null;
@@ -38,9 +38,7 @@ public final class IOUtils {
             if (reader != null) {
                 reader.close();
             }
-            if (writer != null) {
-                writer.close();
-            }
+            writer.close();
         }
 
         return result;
@@ -66,7 +64,7 @@ public final class IOUtils {
         if (inputStream != null) {
             try {
                 inputStream.close();
-            } catch (IOException e) {
+            } catch (IOException ignored) {
             }
         }
     }
@@ -75,7 +73,7 @@ public final class IOUtils {
         if (outputStream != null) {
             try {
                 outputStream.close();
-            } catch (IOException e) {
+            } catch (IOException ignored) {
             }
         }
     }

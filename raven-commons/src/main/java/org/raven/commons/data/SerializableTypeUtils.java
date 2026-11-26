@@ -27,7 +27,8 @@ public class SerializableTypeUtils {
     private SerializableTypeUtils() {
     }
 
-    private static final Map<Class, ConcurrentMap<Object, ? extends SerializableType>> serializableTypeCache = new HashMap<>();
+    private static final Map<Class, ConcurrentMap<Object, ? extends SerializableType>> serializableTypeCache
+            = new ConcurrentHashMap<>();
 
 
     /**
@@ -273,29 +274,30 @@ public class SerializableTypeUtils {
 
         if (initMethod != null) {
             T ret = (T) initMethod.invoke(null, value);
-            map.putIfAbsent(value, ret);
+            T existing = map.putIfAbsent(value, ret);
 
-            return ret;
+            return existing != null ? existing : ret;
         }
 
         return null;
     }
 
-    private static final Map<Class, Constructor> constructorCache = new ConcurrentHashMap<>();
+    private static final Map<Class<?>, Optional<Constructor>> constructorCache = new ConcurrentHashMap<>();
 
     private static <T extends SerializableType> T createByConstructor(Class<T> target, Object value, ConcurrentMap<Object, T> map)
             throws Exception {
 
-        Constructor constructor = constructorCache.get(target);
+        Optional<Constructor> constructor = constructorCache.get(target);
 
         if (constructor == null) {
+            constructor = Optional.empty();
             for (Constructor<?> constr : target.getDeclaredConstructors()) {
                 if (constr.getParameterCount() == 1
                         && constr.getParameterTypes()[0].isAssignableFrom(value.getClass())) {
                     if (!constr.canAccess(null)) {
                         constr.setAccessible(true);
                     }
-                    constructor = constr;
+                    constructor = Optional.of(constr);
                     break;
 
                 }
@@ -305,16 +307,11 @@ public class SerializableTypeUtils {
             constructorCache.putIfAbsent(target, constructor);
         }
 
-        if (constructor != null) {
-            T ret = (T) constructor.newInstance(value);
-//            if (!map.containsKey(value)) {
-//                synchronized (map) {
-//                    map.put(value, ret);
-//                }
-//            }
-            map.putIfAbsent(value, ret);
+        if (constructor.isPresent()) {
+            T ret = (T) constructor.get().newInstance(value);
+            T existing = map.putIfAbsent(value, ret);
 
-            return ret;
+            return existing != null ? existing : ret;
         }
 
         return null;

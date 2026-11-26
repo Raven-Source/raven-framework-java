@@ -207,7 +207,7 @@ public class SchemaProducer {
 
                 //参数列表
                 Parameter[] parameters = method.getParameters();
-                Optional<Parameter> paraOptional = Arrays.stream(parameters)
+                Optional<Parameter> paramOptional = Arrays.stream(parameters)
                         .filter(f -> {
                             if (CollectionUtils.isNotEmpty(paramFilterByAnnotationSet)) {
                                 return paramFilterByAnnotationSet.contains(f.getType());
@@ -216,11 +216,11 @@ public class SchemaProducer {
                         })
                         .findFirst();
 
-                if (!paraOptional.isPresent() && method.getParameters().length > 0) {
-                    paraOptional = Optional.of(parameters[0]);
+                if (!paramOptional.isPresent() && method.getParameters().length > 0) {
+                    paramOptional = Optional.of(parameters[0]);
                 }
 
-                paraOptional.ifPresent(param -> {
+                paramOptional.ifPresent(param -> {
 
                     MemberType paramType = buildMember(
                             Maps.newLinkedHashMap(), param.getType(),
